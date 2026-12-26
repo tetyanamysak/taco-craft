@@ -1,5 +1,5 @@
 :root {
-  --h1-h2-color: #414b1c;
+  --h1-h2-color: #4b291cc9;
   --ingredient-list-color: #2a2e1f;
   --ingredient-list-background: #f0f0f0;
   --return-to-homepage-desable: #2a2e1f;
@@ -161,33 +161,6 @@ button {
   font-weight: bold;
   text-align: center;
 }
-
-/* #returnToHomepage {
-  position: fixed;
-  bottom: 50px;
-  right: 50px;
-  background-color: var(--ingredient-buttons-button);
-  color: var(--ingredient-list-background);
-  border: var(--h1-h2-color) solid 1px;
-  padding: 15px 30px;
-  font-size: 1.5rem;
-  border-radius: 25px;
-  cursor: pointer;
-  margin: auto;
-  margin-top: 30px;
-}
-
-#returnToHomepage:hover {
-  background-color: var(--button-hover);
-}
-
-#returnToHomepage:disabled {
-  background-color: var(--return-to-homepage-desable);
-  color: var(--ingredient-list-background);
-  cursor: not-allowed;
-  opacity: 0.5;
-  border: 1px dashed var(--h1-h2-color);
-} */
 
 .app-container {
   background: var(--container-backgrond);
@@ -443,4 +416,70 @@ button {
 
 #ingredientsButton:hover {
   background-color: #4f5e1c;
+}
+
+.extras {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+  padding: 0 40px;
+  border-top: 1px solid #ccc;
+  color: var(--ingredient-list-color);
+}
+
+.extras p {
+  font-weight: bold;
+  margin: 12px 0 0;
+}
+
+.extras input {
+  accent-color: #637523;
+  margin-right: 8px;
+}
+
+.extra-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.qty {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.qty button {
+  font-size: 1rem;
+  width: 28px;
+  height: 28px;
+  border: 1px solid #637523;
+  border-radius: 50%;
+  background: white;
+  cursor: pointer;
+}
+
+#cartItems li {
+  gap: 10px;
+}
+
+#ingredientsDiv {
+  padding: 20px 25px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+#ingredientsDiv::before {
+  display: none;
+}
+
+#ingredientsList {
+  margin: 0;
+  padding: 10px 10px 30px 30px;
+}
+
+.extras {
+  padding: 0;
 }

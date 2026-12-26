@@ -12,6 +12,12 @@ const checkoutBtn = document.getElementById("checkoutBtn"); // NEW
 
 let cart = [];
 
+const EXTRAS = [
+  { name: "Onion", price: 0.5 },
+  { name: "Bacon", price: 1 },
+  { name: "Sour cream", price: 0.75 },
+];
+
 buttons.forEach((btn) => {
   btn.addEventListener("click", async () => {
     const choice = btn.dataset.choice;
@@ -36,6 +42,7 @@ function renderRecipe(recipe) {
     <button id="ingredientsButton">Show Ingredients</button>
     <button id="addToCartButton">Add to Cart</button>
 
+
     <div id="overlay">
       <div id="ingredientsDiv">
         <ul id="ingredientsList">
@@ -45,6 +52,20 @@ function renderRecipe(recipe) {
             .map((t) => `<li>${t.quantity} of ${t.name}</li>`)
             .join("")}
         </ul>
+        <div class="extras">
+          <p>Add extras:</p>
+          ${EXTRAS.map(
+            (e, i) => `
+            <div class="extra-row">
+              <span>${e.name} +$${e.price.toFixed(2)}</span>
+              <div class="qty">
+                <button type="button" data-extra="${i}" data-step="-1">−</button>
+                <span id="extraQty${i}">0</span>
+                <button type="button" data-extra="${i}" data-step="1">+</button>
+              </div>
+            </div>`
+          ).join("")}
+        </div>
       </div>
     </div>
   `;
@@ -66,11 +87,39 @@ function renderRecipe(recipe) {
     e.stopPropagation();
   });
 
+  const priceEl = document.getElementById("recipePrice");
+  const counts = EXTRAS.map(() => 0);
+
+  function buildOrder() {
+    const names = [];
+    let price = recipe.price;
+
+    EXTRAS.forEach((e, i) => {
+      if (counts[i] === 0) return;
+      names.push(counts[i] > 1 ? `${e.name} x${counts[i]}` : e.name);
+      price += e.price * counts[i];
+    });
+
+    return {
+      id: [recipe.choice, ...names].join("-"),
+      name: names.length ? `${recipe.name} (+ ${names.join(", ")})` : recipe.name,
+      price,
+    };
+  }
+
+  container.querySelectorAll("[data-extra]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const i = Number(btn.dataset.extra);
+      counts[i] = Math.max(0, counts[i] + Number(btn.dataset.step));
+      document.getElementById(`extraQty${i}`).textContent = counts[i];
+      priceEl.textContent = `$${buildOrder().price.toFixed(2)}`;
+    });
+  });
+
   addToCartButton.addEventListener("click", () => {
-    addToCart(recipe);
+    addToCart(buildOrder());
   });
 }
-
 
 function addToCart(recipe) {
   const existing = cart.find((item) => item.id === recipe.id);
@@ -90,7 +139,7 @@ function addToCart(recipe) {
 }
 
 function removeFromCart(id) {
-  cart = cart.filter((item) => item.id !== id);
+  cart = cart.filter((item) => String(item.id) !== id);
   renderCart();
 }
 
@@ -98,28 +147,38 @@ function calculateTotal() {
   return cart.reduce((sum, item) => sum + item.price * item.qty, 0);
 }
 
+function changeQty(id, step) {
+  const item = cart.find((i) => String(i.id) === id);
+  item.qty += step;
+  if (item.qty < 1) return removeFromCart(id);
+  renderCart();
+}
+
 function renderCart() {
   cartItemsEl.innerHTML = cart
     .map(
       (item) => `
       <li>
-        ${item.name} x${item.qty} — $${(item.price * item.qty).toFixed(2)}
-        <button class="remove-item" data-id="${item.id}">✕</button>
-      </li>
-    `
+        <span>${item.name} — $${(item.price * item.qty).toFixed(2)}</span>
+        <div class="qty">
+          <button data-id="${item.id}" data-step="-1">−</button>
+          <span>${item.qty}</span>
+          <button data-id="${item.id}" data-step="1">+</button>
+          <button class="remove-item" data-id="${item.id}">✕</button>
+        </div>
+      </li>`
     )
     .join("");
 
-  const total = calculateTotal();
-  cartTotalEl.textContent = `Total: $${total.toFixed(2)}`;
+  cartTotalEl.textContent = `Total: $${calculateTotal().toFixed(2)}`;
+  cartCountEl.textContent = cart.reduce((sum, item) => sum + item.qty, 0);
 
-  const itemCount = cart.reduce((sum, item) => sum + item.qty, 0);
-  cartCountEl.textContent = itemCount;
+  cartItemsEl.querySelectorAll("[data-step]").forEach((btn) => {
+    btn.addEventListener("click", () => changeQty(btn.dataset.id, Number(btn.dataset.step)));
+  });
 
-  document.querySelectorAll(".remove-item").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      removeFromCart(btn.dataset.id);
-    });
+  cartItemsEl.querySelectorAll(".remove-item").forEach((btn) => {
+    btn.addEventListener("click", () => removeFromCart(btn.dataset.id));
   });
 }
 

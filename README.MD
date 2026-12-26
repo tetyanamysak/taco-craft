@@ -105,6 +105,8 @@ http://localhost:3040
 - [ ] Store cart contents in localStorage
 - [ ] Improve accessibility (ARIA, keyboard nav)
 - [ ] Real payment integration for checkout
+- **Extras** Add onion, bacon or sour cream in any quantity, with live price updates
+- **Shopping Cart** Change quantities with + / − buttons, remove items and see the total update live
 
 ## Credits
 
