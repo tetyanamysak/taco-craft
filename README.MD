@@ -35,7 +35,7 @@ This project demonstrates a full-stack flow using Node.js, Express, and EJS, wit
 
 - **Dynamic Recipe Fetching** – Uses the Fetch API to retrieve taco details without reloading the page
 - **6 Taco Options** – Chicken, beef, fish, shrimp, pork, and veggie, each with its own protein, salsa, and toppings
-- **Shopping Cart** – Add items, adjust quantities, remove items, and see the total update live
+- **Shopping Cart** – Add items, remove items, and see the total update live
 - **Checkout Flow** – Simulated checkout confirms the order total and clears the cart
 - **Glassmorphism UI** – A clean, translucent interface using `backdrop-filter: blur`
 - **Responsive Design** – Custom layouts for mobile, tablet, and desktop breakpoints
@@ -105,6 +105,15 @@ http://localhost:3040
 - [ ] Store cart contents in localStorage
 - [ ] Improve accessibility (ARIA, keyboard nav)
 - [ ] Real payment integration for checkout
+
+## Credits
+
+Started from the Taco Town exercise in Dr. Angela Yu's
+Complete Web Development Bootcamp (Udemy).
+
+**My additions:** shopping cart and checkout demo, shrimp, pork
+and veggie options, a JSON API used with Fetch, ingredients modal,
+responsive design and new styling.
 
 ## 📜 License
 
