@@ -483,3 +483,49 @@ button {
 .extras {
   padding: 0;
 }
+
+@media (max-width: 600px) {
+  .app-container {
+    box-sizing: border-box;
+    width: 94%;
+    padding: 90px 14px 24px;
+  }
+
+  h1 { font-size: 2.2rem; }
+
+  .ingredient-buttons {
+    margin: 24px 0;
+    gap: 16px;
+  }
+
+  .ingredient-buttons button {
+    width: 135px;
+    height: 135px;
+    font-size: 3.5rem;
+  }
+
+  #ingredientsButton,
+  #addToCartButton {
+    width: 100%;
+    max-width: 300px;
+    margin: 8px 0;
+    padding: 16px;
+    font-size: 1.35rem;
+  }
+
+  .qty button {
+    width: 44px;
+    height: 44px;
+    font-size: 1.5rem;
+  }
+
+  .cart-icon {
+    width: 76px;
+    height: 76px;
+    top: 14px;
+    right: 14px;
+    font-size: 1.9rem;
+  }
+
+  #cartItems li { flex-wrap: wrap; }
+}

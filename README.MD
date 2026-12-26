@@ -5,6 +5,10 @@ This project demonstrates a full-stack flow using Node.js, Express, and EJS, wit
 
 ---
 
+**Live demo:** https://taco-craft.onrender.com/
+
+The demo may take a minute to wake up.
+
 ## 📸 Screenshots
 
 ### Desktop View & Cart in Action
@@ -18,12 +22,7 @@ This project demonstrates a full-stack flow using Node.js, Express, and EJS, wit
 
 - Ingredients Modal
   ![Ingredients Modal](./images/ingredients-modal.png)
-- Empty Cart
-  ![Empty Cart](./images/empty-cart.png)
-- Empty Cart Alert
-  ![Empty Cart Alert](./images/empty-cart-alert.png)
-- Checkout Confirmation
-  ![Checkout Confirmation](./images/checkout-confirmation.png)
+?
 - Mobile Version
   ![Homepage Mobile](./images/homepage-mobile.png)
 
